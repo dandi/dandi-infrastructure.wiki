@@ -20,4 +20,4 @@ There are two distributions: Kubernetes and Littlest
 * designed to be a more lightweight and maintainable solution for use-cases where size, scalability, and cost-savings are not a huge concern
 * distribution for a small (0-100) number of users
 
-> Although we are testing with 1-5 users, **we are chosing Kubernetes deployment** because we are spreading users on a cluster of smaller machines that are scaled up or down and we need to be able to run containers (docker or singularity). This will also allow us to scale up users as needed.
+> Although we are testing with 1-5 users, **we are chosing Kubernetes deployment** because we are spreading users on a cluster of smaller machines that are scaled up or down, and we need to be able to run containers (docker or singularity). This will also allow us to scale up users as needed.
