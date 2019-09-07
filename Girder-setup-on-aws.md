@@ -40,8 +40,27 @@ certbot --nginx
 ```
 git clone https://github.com/girder/girder.git
 cd girder
---> edit docker-compose.yml to use Dockerfile.py3
-docker-compose up
+mkdir /data/db
+```
+
+edit docker-compose.yml to use Dockerfile.py3 and to mount a host volume.
+```
+mongodb:
+  image: mongo:3.4
+  ports:
+    - "27017"
+  volumes:
+    - "/data/db:/data/db"
+
+girder:
+  build: .
+  dockerfile: Dockerfile.py3
+```
+
+bring up girder
+
+```
+docker-compose up -d
 ```
 
 #### test configuration
