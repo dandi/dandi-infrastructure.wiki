@@ -2,7 +2,7 @@
 
 ```
 apt-get update
-apt-get install git docker-compose python3.7 nginx vi fail2ban
+apt-get install -y git docker-compose python3.7 nginx vim fail2ban
 ```
 
 #### Setup nginx
@@ -31,7 +31,7 @@ service nginx status
 
 #### setup lets encrypt
 ```
-apt-get install software-properties-common
+apt-get install -y software-properties-common
 add-apt-repository universe
 add-apt-repository ppa:certbot/certbot
 apt-get update
