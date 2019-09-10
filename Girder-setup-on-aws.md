@@ -33,17 +33,32 @@ service nginx status
 ```
 apt-get install -y software-properties-common
 add-apt-repository universe
-add-apt-repository ppa:certbot/certbot
+add-apt-repository -y ppa:certbot/certbot
 apt-get update
-apt-get install certbot python-certbot-nginx
+apt-get install -y certbot python-certbot-nginx
 certbot --nginx
+```
+
+#### make/mount data volume
+
+if first time
+```
+mkfs -t xfs /dev/xvdf
+```
+just remount
+```
+mkdir /data
+mount /dev/xvdf /data
+```
+if first time
+```
+mkdir /data/db
 ```
 
 #### download and setup girder
 ```
 git clone https://github.com/girder/girder.git
 cd girder
-mkdir /data/db
 ```
 
 edit docker-compose.yml to use Dockerfile.py3 and to mount a host volume.
@@ -69,7 +84,6 @@ docker-compose up -d
 #### test configuration
 ```
 register a new user (becomes admin)
-configure settings (is there a place to store these, so one can restore)
 [TODO] setup mail service
 ```
 
