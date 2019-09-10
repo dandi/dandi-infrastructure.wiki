@@ -23,8 +23,11 @@ server {
 }
 ```
 
+#### restart nginx
+```
 service nginx restart
 service nginx status
+```
 
 #### setup lets encrypt
 ```
