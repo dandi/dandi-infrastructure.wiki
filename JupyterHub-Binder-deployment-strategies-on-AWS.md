@@ -2,6 +2,8 @@
 
 ## **JupyterHub Binder**
 https://mybinder.org/v2/gh/dandi/dandi.github.io/master
+.. image:: https://mybinder.org/badge_logo.svg
+ :target: https://mybinder.org/v2/gh/dandi/dandi.github.io/master
 
 ## **What is JupyterHub and Chosing a Distribution for Deployment on AWS** 
 (https://jupyter.org/hub ; https://tljh.jupyter.org/en/latest/topic/whentouse.html#topic-whentouse)
