@@ -54,7 +54,7 @@ There are two distributions: Kubernetes and Littlest
 https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
 
     install pre-requisites:
-        apt-get update
+        ``apt-get update
         apt-get install -y git docker-compose python3.7 python3-setuptools nginx vim fail2ban
     
     setup nginx:
