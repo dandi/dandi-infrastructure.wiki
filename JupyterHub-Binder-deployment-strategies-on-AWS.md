@@ -53,14 +53,14 @@ There are two distributions: Kubernetes and Littlest
 
 https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
 
-    #### install pre-requisites:
+    install pre-requisites:
         apt-get update
         apt-get install -y git docker-compose python3.7 python3-setuptools nginx vim fail2ban
     
-    #### setup nginx:
+    setup nginx:
         vim /etc/nginx/sites-enabled/hub.dandiarchive.org
     
-    #### edit nginx site file:
+    edit nginx site file:
         `server {`
                 `listen 80;`
                 `server_name    hub.dandiarchive.org;`
@@ -72,11 +72,11 @@ https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
                 `}`
         `}`
     
-    #### restart nginx:
+    restart nginx:
         `service nginx restart`
         `service nginx status`
     
-    #### setup lets encrypt:
+    setup lets encrypt:
         `apt-get install -y software-properties-common`
         `add-apt-repository universe`
         `add-apt-repository -y ppa:certbot/certbot`
@@ -88,25 +88,25 @@ https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
 
 https://github.com/kubernetes/kops/blob/master/docs/install.md
 
-     #### kops:
+     kops:
         `curl -Lo kops https://github.com/kubernetes/kops/releases/download/$(curl -s https://api.github.com/repos/kubernetes/kops/releases/latest | grep tag_name | cut -d '"' -f 4)/kops-linux-amd64`
         `chmod +x ./kops`
         `sudo mv ./kops /usr/local/bin/`
     
-    #### kubectl:
+    kubectl:
         `curl -Lo kubectl https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl`
         `chmod +x ./kubectl`
         `sudo mv ./kubectl /usr/local/bin/kubectl`
     
-    #### aws cli tools:
-        #### install pip:
+    aws cli tools:
+        install pip:
             (after installation of python3.7 and python3-setuptools during lets encrypt step)
     ????????   `apt update`
             `apt-get install python3-setuptools`
             `curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py`
             `python3.7 get-pip.py`
         
-        #### install aws cli tools:
+        install aws cli tools:
             `pip install awscli`
             `pip install --user --upgrade awscli`
 
@@ -170,6 +170,7 @@ ubuntu@ip-172-31-42-61:~$ kops create cluster --name=cluster1.hub.dandiarchive.o
 >   --topology=private \
 >   --networking=weave \
 >   --yes
+
 I0917 18:14:33.124809   17849 create_cluster.go:519] Inferred --cloud=aws from zone "us-east-2a"
 I0917 18:14:33.171711   17849 subnets.go:184] Assigned CIDR 172.20.32.0/19 to subnet us-east-2a
 I0917 18:14:33.171745   17849 subnets.go:198] Assigned CIDR 172.20.0.0/22 to subnet utility-us-east-2a
@@ -216,7 +217,9 @@ dandiarchive.org.       21600   IN      NS      ns-cloud-d3.googledomains.com.
 ubuntu@ip-172-31-42-61:~$ kops create cluster --name=dandiarchive.org   --zones=us-east-2a   --authorization=RBAC   --master-size=t3a.me
 dium   --master-volume-size=4   --node-size=t3a.medium   --node-volume-size=4   --state=s3://bucket1.hub.dandiarchive.org   --topology=p
 rivate   --networking=weave   --yes
+
 I0917 02:23:23.999970    7524 create_cluster.go:519] Inferred --cloud=aws from zone "us-east-2a"
+
 I0917 02:23:24.050888    7524 subnets.go:184] Assigned CIDR 172.20.32.0/19 to subnet us-east-2a
 I0917 02:23:24.050918    7524 subnets.go:198] Assigned CIDR 172.20.0.0/22 to subnet utility-us-east-2a
 I0917 02:23:24.345531    7524 create_cluster.go:1486] Using SSH public key: /home/ubuntu/.ssh/id_rsa.pub
