@@ -31,7 +31,7 @@ There are two distributions: Kubernetes and Littlest
     open ports 80, 443, and 22
 
 ## 2. extend AWS instance volume size
-    reference: https://hackernoon.com/tutorial-how-to-extend-aws-ebs-volumes-with-no-downtime-ec7d9e82426e
+reference: https://hackernoon.com/tutorial-how-to-extend-aws-ebs-volumes-with-no-downtime-ec7d9e82426e
 
     a. login to AWS console
     b. choose "EC2" from services list
