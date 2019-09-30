@@ -160,9 +160,9 @@ reference: https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubec
 ### install minikube:
 reference: https://kubernetes.io/docs/tasks/tools/install-minikube/
 
-        curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64                                                                              # download latest release
-        chmod +x minikube                                                                                                                                                           # make the kubectl binary executable
-        sudo mkdir -p /usr/local/bin/                                                                                                                                               # move the binary in to your PATH 
+        curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64        # download latest release
+        chmod +x minikube                                                                                     # make the kubectl binary executable
+        sudo mkdir -p /usr/local/bin/                                                                         # move the binary in to your PATH 
         sudo install minikube /usr/local/bin/
     
 ### check minikube version and start:
