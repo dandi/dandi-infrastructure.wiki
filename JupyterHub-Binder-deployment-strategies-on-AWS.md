@@ -173,7 +173,7 @@ reference: https://kubernetes.io/docs/tasks/tools/install-minikube/
 reference: https://sweetcode.io/learning-kubernetes-getting-started-minikube/<br>
 reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/
 
-### setup pod:
+### _setup pod_
 ### check which nodes and pods are up:
     kubectl get nodes
     kubectl get pods                            # no pods should be deployed to the cluster yet
@@ -198,7 +198,7 @@ reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forw
                 ports:
         - containerPort: 8000
     
-### deploy pod:
+### _deploy pod_
     kubectl create -f pod.yaml
     kubectl get pods
     kubectl describe pod pod-jupyter-test
