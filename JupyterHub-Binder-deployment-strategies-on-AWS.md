@@ -27,7 +27,7 @@ There are two distributions: Kubernetes and Littlest
 
 
 ***
-## 1. select amazon image machine and instance
+## 1. select amazon image machine and instance ##
     open ports 80, 443, and 22
 
 ## 2. extend aws instance volume size
