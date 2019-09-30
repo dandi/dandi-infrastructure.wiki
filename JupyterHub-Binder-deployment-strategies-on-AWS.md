@@ -38,14 +38,14 @@ There are two distributions: Kubernetes and Littlest
     c. click on “Volumes” under ELASTIC BLOCK STORE menu (on the left)
     d. choose the volume that you want to resize, right click on “Modify Volume”
     d. set the new size for your volume 
-        ``# extended from 8GB to 50GB
-        # need at least ~15-20GB``
+        # extended from 8GB to 50GB
+        # need at least ~15-20GB
     e. click on modify
     f. make sure partition is extended
-        `lsblk`
+        lsblk
         OR
-        ``df -h``
-        ``# if partition is not extended see reference``
+        df -h
+        # if partition is not extended see reference
 
 3. set up lets encrypt & nginx
     reference: https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
