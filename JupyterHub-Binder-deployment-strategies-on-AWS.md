@@ -28,24 +28,24 @@ There are two distributions: Kubernetes and Littlest
 
 ***
 ## 1. select amazon image machine and instance
-    open ports 80, 443, and 22
+open ports 80, 443, and 22
 
 ## 2. extend AWS instance volume size
 reference: https://hackernoon.com/tutorial-how-to-extend-aws-ebs-volumes-with-no-downtime-ec7d9e82426e
 
-    a. login to AWS console
-    b. choose "EC2" from services list
-    c. click on "Volumes" under ELASTIC BLOCK STORE menu (on the left)
-    d. choose the volume to resize, right click on "Modify Volume"
-    e. set the new size for volume
-        `# extend from 8GB to 50GB`
-        `# need to at least ~15-20GB`
-    f. click on modify
-    g. make sure partition is extended
-        `lsblk`
-        -OR-
-        `df -h`
-        `# if partition is not extended see reference`
+a. login to AWS console
+b. choose "EC2" from services list
+c. click on "Volumes" under ELASTIC BLOCK STORE menu (on the left)
+d. choose the volume to resize, right click on "Modify Volume"
+e. set the new size for volume
+    `# extend from 8GB to 50GB`
+    `# need to at least ~15-20GB`
+f. click on modify
+g. make sure partition is extended
+    `lsblk`
+-OR-
+    `df -h`
+    `# if partition is not extended see reference`
 
 
     a. login to your AWS console
