@@ -27,10 +27,10 @@ There are two distributions: Kubernetes and Littlest
 
 
 ***
-##1. select amazon image machine and instance
+## 1. select amazon image machine and instance
     open ports 80, 443, and 22
 
-##2. extend aws instance volume size
+## 2. extend aws instance volume size
     reference: https://hackernoon.com/tutorial-how-to-extend-aws-ebs-volumes-with-no-downtime-ec7d9e82426e
 
     a. login to your AWS console
@@ -42,7 +42,7 @@ There are two distributions: Kubernetes and Littlest
         # need at least ~15-20GB``
     e. click on modify
     f. make sure partition is extended
-        ``lsblk``
+        `lsblk`
         OR
         ``df -h``
         ``# if partition is not extended see reference``
