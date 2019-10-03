@@ -3,30 +3,8 @@
 ## **JupyterHub Binder**
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/dandi/dandi.github.io/master)
 
-## **What is JupyterHub and Chosing a Distribution for Deployment on AWS** 
-(https://jupyter.org/hub ; https://tljh.jupyter.org/en/latest/topic/whentouse.html#topic-whentouse)
-
-What is JupyterHub and key features of JupyterHub can be found at the first link above.
-
-Information about distributions of JupyterHub and choosing a distrubution of JupyterHub can be found and the first and second link above.
-
-There are two distributions: Kubernetes and Littlest
-1. Kubernetes -
-* allows JupyterHub to scale to many thousands of users
-* can flexibly grow/shrink the size of resources it needs
-* uses container technology (Docker) in administering user sessions
-* allows users to interact with a computing environment through a webpage - makes it is easy to provide and standardize the computing environment of a group of people
-
-2. Littlest - 
-* also known as The Littlest JupyterHub (TLJH)
-* an opinionated and pre-configured distribution to deploy a JupyterHub on a single virtual machine (in the cloud or on your own hardware)
-* designed to be a more lightweight and maintainable solution for use-cases where size, scalability, and cost-savings are not a huge concern
-* distribution for a small (0-100) number of users
-
-> Although we are testing with 1-5 users, **we are chosing Kubernetes deployment** because we are spreading users on a cluster of smaller machines that are scaled up or down, and we need to be able to run containers (docker or singularity). This will also allow us to scale up users as needed.
-
-
 ***
+
 ## 1. select amazon image machine and instance
 open ports 80, 443, and 22
 
@@ -148,6 +126,9 @@ _password: JupyterDemo1357_
 
     docker restart jupyterhub                                                      # restart jupyterhub server
 
+    docker ps                                                                      # list docker containers
+    docker commit <container ID> <jupyterhub/jupyterhub:1>                         # commit docker image
+
 ## 5. install and start minikube
 ### install kubectl:
 reference: https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-on-linux
@@ -169,7 +150,8 @@ reference: https://kubernetes.io/docs/tasks/tools/install-minikube/
         minikube version
         sudo minikube start --vm-driver=none        # start minikube without VM. if command returns error, see reference
 
-## 8. deploy jupyterhub to minikube pod
+FOLLOW STEP 8 OR 9-
+## 8. deploy jupyterhub to minikube (pod)
 reference: https://sweetcode.io/learning-kubernetes-getting-started-minikube/<br>
 reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/
 
@@ -200,6 +182,49 @@ reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forw
     
 ### _deploy pod_
     kubectl create -f pod.yaml
-    kubectl get pods
-    kubectl describe pod pod-jupyter-test
+    kubectl get pods                                            # list pods
+    kubectl describe pod pod-jupyter-test                       # describe pods
     nohup kubectl port-forward pod-jupyter-test 8000:8000 &     # run port forwarder in the background (even after logout)
+
+## 9. deploy jupyterhub to minikube (deployment)
+### rename and commit docker image to dockerhub
+    sudo docker login                                                              # login to dockerhub account
+    <dockerhub credentials go here>
+    sudo docker ps                                                                 # list docker containers
+    sudo docker tag <image_id or image_name> <container ID> <username/image:tag>   # rename docker image
+    sudo docker push <username/image:tag>                                          # push/commit docker image to dockerhub
+
+
+### _setup deployment_
+### edit deployment configurations:
+    vim deployment.yaml            # create deployment configuration options files
+
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+    name: deployment-jupyter-test
+    labels:
+      app: pod-jupyter-test
+    spec:
+      replicas: 3
+      selector:
+    matchLabels:
+      app: pod-jupyter-test
+    template:
+      metadata:
+        labels:
+          app: pod-jupyter-test
+    spec:
+      containers:
+      - name: testserver
+#        image: jupyterhub/jupyterhub
+        image: bkandimalla/dandi
+        ports:
+        - containerPort: 8000
+    
+### _launch deployment_
+    kubectl create -f deployment.yaml                                             
+    kubectl get deployment                                                        # list deployments
+    kubectl get pods                                                              # list pods
+    kubectl describe deployment deployment-jupyter-test                           # describe deployment
+    nohup kubectl port-forward deployment/deployment-jupyter-test 8000:8000 &     # run port forwarder in the background (even after logout)
