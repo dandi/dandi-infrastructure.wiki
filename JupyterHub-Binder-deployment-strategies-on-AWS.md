@@ -150,6 +150,8 @@ reference: https://kubernetes.io/docs/tasks/tools/install-minikube/
         minikube version
         sudo minikube start --vm-driver=none        # start minikube without VM. if command returns error, see reference
 
+
+
 ## FOLLOW STEP 8 OR 9-
 ## 8. deploy jupyterhub to minikube (pod)
 reference: https://sweetcode.io/learning-kubernetes-getting-started-minikube/<br>
