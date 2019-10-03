@@ -152,8 +152,8 @@ reference: https://kubernetes.io/docs/tasks/tools/install-minikube/
 
 
 
-## FOLLOW STEP 8 OR 9-
-## 8. deploy jupyterhub to minikube (pod)
+## _FOLLOW STEP 6 OR 7-_
+## 6. deploy jupyterhub to minikube (pod)
 reference: https://sweetcode.io/learning-kubernetes-getting-started-minikube/<br>
 reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/
 
@@ -188,7 +188,7 @@ reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forw
     kubectl describe pod pod-jupyter-test                       # describe pods
     nohup kubectl port-forward pod-jupyter-test 8000:8000 &     # run port forwarder in the background (even after logout)
 
-## 9. deploy jupyterhub to minikube (deployment)
+## 7. deploy jupyterhub to minikube (deployment)
 ### _setup deployment_
 ### rename and commit docker image to dockerhub
     sudo docker login                                                              # login to dockerhub account
