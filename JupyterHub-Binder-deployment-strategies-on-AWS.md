@@ -189,6 +189,8 @@ reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forw
     nohup kubectl port-forward pod-jupyter-test 8000:8000 &     # run port forwarder in the background (even after logout)
 
 ## 7. deploy jupyterhub to minikube (deployment)
+reference: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+
 ### _setup deployment_
 ### rename and commit docker image to dockerhub
     sudo docker login                                                              # login to dockerhub account
