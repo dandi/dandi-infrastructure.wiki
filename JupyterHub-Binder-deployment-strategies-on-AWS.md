@@ -150,7 +150,7 @@ reference: https://kubernetes.io/docs/tasks/tools/install-minikube/
         minikube version
         sudo minikube start --vm-driver=none        # start minikube without VM. if command returns error, see reference
 
-FOLLOW STEP 8 OR 9-
+## FOLLOW STEP 8 OR 9-
 ## 8. deploy jupyterhub to minikube (pod)
 reference: https://sweetcode.io/learning-kubernetes-getting-started-minikube/<br>
 reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/
@@ -187,6 +187,7 @@ reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forw
     nohup kubectl port-forward pod-jupyter-test 8000:8000 &     # run port forwarder in the background (even after logout)
 
 ## 9. deploy jupyterhub to minikube (deployment)
+### _setup deployment_
 ### rename and commit docker image to dockerhub
     sudo docker login                                                              # login to dockerhub account
     <dockerhub credentials go here>
@@ -194,8 +195,6 @@ reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forw
     sudo docker tag <image_id or image_name> <container ID> <username/image:tag>   # rename docker image
     sudo docker push <username/image:tag>                                          # push/commit docker image to dockerhub
 
-
-### _setup deployment_
 ### edit deployment configurations:
     vim deployment.yaml            # create deployment configuration options files
 
@@ -217,7 +216,6 @@ reference: https://kubernetes.io/docs/tasks/access-application-cluster/port-forw
     spec:
       containers:
       - name: testserver
-#        image: jupyterhub/jupyterhub
         image: bkandimalla/dandi
         ports:
         - containerPort: 8000
