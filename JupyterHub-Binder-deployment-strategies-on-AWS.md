@@ -4,6 +4,7 @@
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/dandi/dandi.github.io/master)
 
 ***
+## **Notes for deploying JupyterHub**
 
 ## 1. select amazon image machine and instance
 open ports 80, 443, and 22
@@ -30,7 +31,7 @@ reference: https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
 
 ### install pre-requisites:
     apt-get update && apt-get upgrade -y                                                         #update package list 
-    apt-get install -y git python3.7 python3-setuptools python3-7-pip nginx vim fail2ban
+    apt-get install -y git python3.7 python3-setuptools python3.7-pip nginx vim fail2ban
     
 ### setup nginx:
     vim /etc/nginx/sites-enabled/hub.dandiarchive.org
