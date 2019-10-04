@@ -4,7 +4,7 @@
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/dandi/dandi.github.io/master)
 
 ***
-## **Notes for deploying JupyterHub**
+## **Deploying JupyterHub**
 
 ## 1. select amazon image machine and instance
 open ports 80, 443, and 22
