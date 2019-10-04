@@ -31,7 +31,8 @@ reference: https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
 
 ### install pre-requisites:
     apt-get update && apt-get upgrade -y                                                         #update package list 
-    apt-get install -y git python3.7 python3-setuptools python3.7-pip nginx vim fail2ban
+    apt-get install -y git python3.7 python3-setuptools nginx vim fail2ban
+    apt-get install -y python3.7-pip
     
 ### setup nginx:
     vim /etc/nginx/sites-enabled/hub.dandiarchive.org
@@ -103,6 +104,8 @@ reference: https://phoenixnap.com/kb/install-kubernetes-on-ubuntu
     apt-get update && apt-get upgrade -y    # update package list
     apt-get install docker.io
     docker -v                               # check docker version
+    sudo groupadd docker                    # add docker group
+    sudo gpasswd -a $USER docker            # add $USER
     systemctl enable docker                 # set docker to launch at boot
     systemctl status docker                 # check docker is running
     systemctl start docker                  # start docker if it is not running
