@@ -31,8 +31,7 @@ reference: https://github.com/dandi/infrastructure/wiki/Girder-setup-on-aws
 
 ### install pre-requisites:
     apt-get update && apt-get upgrade -y                                                         #update package list 
-    apt-get install -y git python3.7 python3-setuptools nginx vim fail2ban
-    apt-get install -y python3.7-pip
+    apt-get install -y git python3.7 python3-setuptools python3-pip nginx vim fail2ban
     
 ### setup nginx:
     vim /etc/nginx/sites-enabled/hub.dandiarchive.org
